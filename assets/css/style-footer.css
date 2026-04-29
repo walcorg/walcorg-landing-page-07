@@ -1,0 +1,114 @@
+/* FOOTER */
+.footer {
+  background: #0f1a24;
+  color: #ccc;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.footer__container {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* TITLE */
+.footer__title {
+  font-size: 28px;
+  color: white;
+}
+
+/* TEXT */
+.footer__text {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* FORM */
+.footer__form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1c2b38;
+  border-radius: 50px;
+  overflow: hidden;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.footer__form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.footer__form input::placeholder {
+  color: #888;
+}
+
+/* BUTTON */
+.footer__form button {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer__form button:hover {
+  background: #ff4d4d;
+}
+
+/* SOCIAL */
+.footer__social {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.footer__social a {
+  color: #888;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer__social a:hover {
+  color: white;
+}
+
+/* COPY */
+.footer__copy {
+  font-size: 12px;
+  color: #666;
+}
+
+/* ========================= */
+/* RESPONSIVE FOOTER */
+/* ========================= */
+
+@media (max-width: 600px) {
+
+  .footer__form {
+    flex-direction: column;
+    border-radius: 12px;
+  }
+
+  .footer__form input {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer__form button {
+    width: 100%;
+  }
+
+}

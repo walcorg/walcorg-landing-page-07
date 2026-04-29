@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ///////////////// Tag de rastreo de Google Analytics (gtag.js) /////////////////  -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-6PKCJ3K9Q1"></script>
+	<script>
+  		window.dataLayer = window.dataLayer || [];
+  		function gtag(){dataLayer.push(arguments);}
+  		gtag('js', new Date());
+  		gtag('config', 'G-6PKCJ3K9Q1');
+	</script>
+<!-- ///////////////// Tag de rastreo de Google Analytics (gtag.js) /////////////////  -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TECH|WALCORG Inc.</title>
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#000;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================================================
+   WRAPPER
+========================================================= */
+
+.page{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+}
+
+/* =========================================================
+   MAIN SLIDER
+========================================================= */
+
+.slider{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+/* =========================================================
+   SLIDES
+========================================================= */
+
+.slide{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:80px 8%;
+    gap:80px;
+
+    opacity:0;
+    visibility:hidden;
+    transform:scale(1.05);
+
+    transition:
+    opacity .7s ease,
+    transform .7s ease,
+    visibility .7s;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1);
+}
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+.content{
+    flex:1;
+    max-width:520px;
+    z-index:2;
+}
+
+.subtitle{
+    font-size:14px;
+    letter-spacing:2px;
+    color:#9a9a9a;
+    margin-bottom:12px;
+    text-transform:uppercase;
+}
+
+.title{
+    font-size:68px;
+    font-weight:800;
+    line-height:1;
+    margin-bottom:32px;
+}
+
+.info{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+
+    padding-bottom:16px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+    font-size:14px;
+}
+
+.label{
+    color:#8d8d8d;
+    text-transform:uppercase;
+}
+
+.value{
+    color:white;
+    text-align:right;
+}
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.visual{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.visual img{
+    width:100%;
+    max-width:520px;
+    max-height:78vh;
+    object-fit:contain;
+
+    filter:
+    drop-shadow(0 0 30px rgba(255,255,255,.08))
+    drop-shadow(0 0 80px rgba(80,120,255,.12));
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.nav-btn{
+    position:absolute;
+    bottom:32px;
+
+    width:56px;
+    height:56px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+
+    color:white;
+    font-size:26px;
+    cursor:pointer;
+
+    transition:.25s;
+    z-index:10;
+}
+
+.nav-btn:hover{
+    background:rgba(255,255,255,.2);
+    transform:scale(1.08);
+}
+
+.prev{
+    left:24px;
+}
+
+.next{
+    right:24px;
+}
+
+/* =========================================================
+   DOTS
+========================================================= */
+
+.dots{
+    position:absolute;
+    bottom:48px;
+    left:50%;
+    transform:translateX(-50%);
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    z-index:10;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+    border:none;
+
+    background:rgba(255,255,255,.35);
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.dot.active{
+    background:white;
+    transform:scale(1.35);
+}
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.bg-glow{
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    background:radial-gradient(circle,
+    rgba(255,255,255,.12) 0%,
+    rgba(255,255,255,0) 70%);
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+}
+
+  /* FOOTER */
+.footer {
+  margin-top: 40px;
+  padding: 20px;
+  text-align: center;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+}
+
+.footer p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer__links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer__links a:hover {
+  color: #00c853; /* verde tipo tech */
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+    .slider{
+        height:auto;
+        min-height:100vh;
+    }
+
+    .slide{
+        flex-direction:column;
+        justify-content:center;
+        text-align:left;
+
+        padding:
+        100px 28px
+        120px;
+
+        gap:24px;
+    }
+
+    .content{
+        width:100%;
+        max-width:100%;
+        order:2;
+    }
+
+    .visual{
+        width:100%;
+        order:1;
+    }
+
+    .visual img{
+        max-height:42vh;
+    }
+
+    .title{
+        font-size:52px;
+    }
+
+    .info-row{
+        font-size:13px;
+    }
+
+    .nav-btn{
+        width:48px;
+        height:48px;
+        bottom:22px;
+    }
+
+    .dots{
+        bottom:38px;
+    }
+}
+
+@media(max-width:520px){
+
+    .title{
+        font-size:42px;
+    }
+
+    .subtitle{
+        font-size:12px;
+    }
+
+    .info{
+        gap:16px;
+    }
+
+    .info-row{
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .value{
+        text-align:left;
+    }
+
+    .visual img{
+        max-height:35vh;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+
+<!-- ============================ SLIDER #1 ========================================= -->
+
+<div class="slider">
+
+    <div class="bg-glow"></div>
+
+    <div class="slide active">
+        <div class="content">
+            <div class="subtitle">CLORELLA OS</div>
+            <div class="title">LINKED TO YOUR WALLET ADDRES</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Height</span>
+                    <span class="value">70 m / 229.6 ft</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Width</span>
+                    <span class="value">12.2 m / 39.9 ft</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mass</span>
+                    <span class="value">1,420,788 kg</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="assets/img/tech-clorella-os-wallet-addres.jpeg">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">CLORELLA OS</div>
+            <div class="title">OPEN<br>SOURCE</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">System</span>
+                    <span class="value">Ferromagnetic Filter</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Sensors</span>
+                    <span class="value">Optical + Gas Detection</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mode</span>
+                    <span class="value">Distributed Nodes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="assets/img/tech-clorella-os-open-source.jpeg">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">CLORELLA OS</div>
+            <div class="title">DESIGNED FOR RASPBERRY PI</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Culture</span>
+                    <span class="value">Chlorella Vulgaris</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Lighting</span>
+                    <span class="value">Blue LED Arrays</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Entropy</span>
+                    <span class="value">Optical Variability</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="assets/img/tech-clorella-os-rapberry-pi-zero.jpeg">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">CLORELLA OS</div>
+            <div class="title">INSPIRED IN <br>ETH-OS</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Network</span>
+                    <span class="value">Polygon</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Utility</span>
+                    <span class="value">Carbon Exchange</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Tracking</span>
+                    <span class="value">On-chain Validation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="assets/img/tech-clorella-os-eth-os.jpeg">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">CLORELLA OS</div>
+            <div class="title">BUILT IN-HOUSE<br>WITH "YOCTO PROJECT"</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Deployment</span>
+                    <span class="value">Scalable Infrastructure</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Telemetry</span>
+                    <span class="value">Real-time Monitoring</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Goal</span>
+                    <span class="value">Climate Intelligence</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="assets/img/tech-clorella-os-yocto-project.jpeg">
+        </div>
+    </div>
+
+    <button class="nav-btn prev">‹</button>
+    <button class="nav-btn next">›</button>
+
+    <div class="dots">
+        <button class="dot active"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+    </div>
+
+</div>
+
+<!--=========================== FIN DE SLIDER #1============================================-->
+
+
+<!-- ============================ SLIDER #2 ================================================= -->
+
+<div class="slider">
+
+    <div class="bg-glow"></div>
+
+    <div class="slide active">
+        <div class="content">
+            <div class="subtitle">NODES (PHOTOBIORREACTORS)</div>
+            <div class="title">EMBEDDED BLOCKCHAIN TECHNOLOGY</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Height</span>
+                    <span class="value">70 m / 229.6 ft</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Width</span>
+                    <span class="value">12.2 m / 39.9 ft</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mass</span>
+                    <span class="value">1,420,788 kg</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">NODES (PHOTOBIORREACTORS)</div>
+            <div class="title">OPEN <br>SOURCE</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">System</span>
+                    <span class="value">Ferromagnetic Filter</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Sensors</span>
+                    <span class="value">Optical + Gas Detection</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mode</span>
+                    <span class="value">Distributed Nodes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">NODES (PHOTOBIORREACTORS)</div>
+            <div class="title">GLOBAL NETWORK</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Culture</span>
+                    <span class="value">Chlorella Vulgaris</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Lighting</span>
+                    <span class="value">Blue LED Arrays</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Entropy</span>
+                    <span class="value">Optical Variability</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">NODES (PHOTOBIORREACTORS)</div>
+            <div class="title">TOKENIZED<br>CO₂</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Network</span>
+                    <span class="value">Polygon</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Utility</span>
+                    <span class="value">Carbon Exchange</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Tracking</span>
+                    <span class="value">On-chain Validation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">NODES (PHOTOBIORREACTORS)</div>
+            <div class="title">GLOBAL<br>NODES</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Deployment</span>
+                    <span class="value">Scalable Infrastructure</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Telemetry</span>
+                    <span class="value">Real-time Monitoring</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Goal</span>
+                    <span class="value">Climate Intelligence</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <button class="nav-btn prev">‹</button>
+    <button class="nav-btn next">›</button>
+
+    <div class="dots">
+        <button class="dot active"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+    </div>
+
+</div>
+
+<!--=========================== FIN DE SLIDER #2============================================-->
+
+<!--=========================== SLIDER #3 ============================================-->
+<div class="slider">
+
+    <div class="bg-glow"></div>
+
+    <div class="slide active">
+        <div class="content">
+            <div class="subtitle">FERROMAGNETIC FILTER</div>
+            <div class="title">OVERVIEW</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Height</span>
+                    <span class="value">70 m / 229.6 ft</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Width</span>
+                    <span class="value">12.2 m / 39.9 ft</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mass</span>
+                    <span class="value">1,420,788 kg</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">FERROMAGNETIC FILTER</div>
+            <div class="title">TO RETAIN<br>SOLID PARTICLES</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">System</span>
+                    <span class="value">Ferromagnetic Filter</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Sensors</span>
+                    <span class="value">Optical + Gas Detection</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mode</span>
+                    <span class="value">Distributed Nodes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">FERROMAGNETIC FILTER</div>
+            <div class="title">BIOREACTOR</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Culture</span>
+                    <span class="value">Chlorella Vulgaris</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Lighting</span>
+                    <span class="value">Blue LED Arrays</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Entropy</span>
+                    <span class="value">Optical Variability</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">FERROMAGNETIC FILTER</div>
+            <div class="title">TOKENIZED<br>CO₂</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Network</span>
+                    <span class="value">Polygon</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Utility</span>
+                    <span class="value">Carbon Exchange</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Tracking</span>
+                    <span class="value">On-chain Validation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">FERROMAGNETIC FILTER</div>
+            <div class="title">GLOBAL<br>NODES</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Deployment</span>
+                    <span class="value">Scalable Infrastructure</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Telemetry</span>
+                    <span class="value">Real-time Monitoring</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Goal</span>
+                    <span class="value">Climate Intelligence</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <button class="nav-btn prev">‹</button>
+    <button class="nav-btn next">›</button>
+
+    <div class="dots">
+        <button class="dot active"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+    </div>
+
+</div>
+<!--============================== FIN DE SLIDER #3 =================================-->
+
+<!-- ============================ SLIDER #4 ========================================= -->
+
+<div class="slider">
+
+    <div class="bg-glow"></div>
+
+    <div class="slide active">
+        <div class="content">
+            <div class="subtitle">COLD WALLET</div>
+            <div class="title">FOUR OUR HARDCORE USERS</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">PROCESSOR</span>
+                    <span class="value">ARM 32 NM</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">CYPHER</span>
+                    <span class="value">STANDARD SHA-256</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mass</span>
+                    <span class="value">1,420,788 kg</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">COLD WALLET</div>
+            <div class="title">OPEN<br>SOURCE</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">System</span>
+                    <span class="value">Ferromagnetic Filter</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Sensors</span>
+                    <span class="value">Optical + Gas Detection</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Mode</span>
+                    <span class="value">Distributed Nodes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">COLD WALLET</div>
+            <div class="title">DIY FILES AVAILABLE</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Culture</span>
+                    <span class="value">Chlorella Vulgaris</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Lighting</span>
+                    <span class="value">Blue LED Arrays</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Entropy</span>
+                    <span class="value">Optical Variability</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">COLD WALLET</div>
+            <div class="title">PRE-BUILT UNITS<br>ALSO AVAILABLE</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Network</span>
+                    <span class="value">Polygon</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Utility</span>
+                    <span class="value">Carbon Exchange</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Tracking</span>
+                    <span class="value">On-chain Validation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="content">
+            <div class="subtitle">COLD WALLET</div>
+            <div class="title">GLOBAL<br>NODES</div>
+
+            <div class="info">
+                <div class="info-row">
+                    <span class="label">Deployment</span>
+                    <span class="value">Scalable Infrastructure</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Telemetry</span>
+                    <span class="value">Real-time Monitoring</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">Goal</span>
+                    <span class="value">Climate Intelligence</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop">
+        </div>
+    </div>
+
+    <button class="nav-btn prev">‹</button>
+    <button class="nav-btn next">›</button>
+
+    <div class="dots">
+        <button class="dot active"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+    </div>
+
+</div>
+
+<!--=========================== FIN DE SLIDER #4============================================-->
+
+</div>
+
+<script>
+
+/* =========================================================
+   MULTI SLIDER SYSTEM
+========================================================= */
+
+const sliders = document.querySelectorAll(".slider");
+
+sliders.forEach((slider) => {
+
+    const slides  = slider.querySelectorAll(".slide");
+    const dots    = slider.querySelectorAll(".dot");
+
+    const nextBtn = slider.querySelector(".next");
+    const prevBtn = slider.querySelector(".prev");
+
+    let current = 0;
+
+    function updateSlider(index){
+
+        slides.forEach(slide => {
+            slide.classList.remove("active");
+        });
+
+        dots.forEach(dot => {
+            dot.classList.remove("active");
+        });
+
+        slides[index].classList.add("active");
+        dots[index].classList.add("active");
+    }
+
+    nextBtn.addEventListener("click", () => {
+
+        current++;
+
+        if(current >= slides.length){
+            current = 0;
+        }
+
+        updateSlider(current);
+    });
+
+    prevBtn.addEventListener("click", () => {
+
+        current--;
+
+        if(current < 0){
+            current = slides.length - 1;
+        }
+
+        updateSlider(current);
+    });
+
+    dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+            current = index;
+            updateSlider(current);
+
+        });
+
+    });
+
+    setInterval(() => {
+
+        current++;
+
+        if(current >= slides.length){
+            current = 0;
+        }
+
+        updateSlider(current);
+
+    }, 7000);
+
+});
+
+</script>
+
+    <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      © 2026 WALCORG TERRAFORMING CORPORATION. All rights reserved.
+      <span class="footer__links">
+        <a href="#">Privacy</a> | <a href="#">Terms</a>
+      </span>
+    </p>
+  </footer>
+
+
+</body>
+</html>
